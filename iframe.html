@@ -5,24 +5,18 @@
 <meta name="robots" content="noindex">
 <style>
   html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
-  #propio { position: absolute; left: 0; top: 0; z-index: 9; width: 728px; height: 90px; box-sizing: border-box; padding: 0 22px 0 16px;
-    display: none; align-items: center; gap: 16px; background: #191E2D; color: #fff; text-decoration: none; font-family: "Segoe UI", system-ui, Arial, sans-serif; }
-  #propio img { width: 66px; height: 66px; border-radius: 14px; }
-  #propio .t { flex: 1; line-height: 1.25; }
-  #propio b { display: block; font-size: 26px; }
-  #propio .t span { font-size: 16px; color: #d5dbea; }
-  #propio .b { background: #FF8C28; color: #191E2D; font-weight: 700; font-size: 17px; padding: 12px 20px; border-radius: 10px; white-space: nowrap; }
+  #propio { position: absolute; left: 0; top: 0; z-index: 9; width: 728px; height: 90px; border: 0; display: none; }
 </style>
 </head>
 <body>
 <!-- Sale solo si el anuncio no carga (bloqueador, cortafuegos o sin anuncios) -->
-<a id="propio" href="https://jotashop.tiny-paste.com/" target="_blank" rel="noopener">
-  <img src="jotashop.png" alt="">
-  <span class="t"><b>JotaShop</b><span>Tu tienda online de cosas útiles</span></span>
-  <span class="b">Ver la tienda</span>
-</a>
+<iframe id="propio" title="JotaShop" width="728" height="90" scrolling="no"></iframe>
 <script>
-  function propio(si) { document.getElementById('propio').style.display = si ? 'flex' : 'none'; }
+  function propio(si) {
+    var m = document.getElementById('propio');
+    if (si && !m.src) m.src = 'https://jotashop.tiny-paste.com/?jota_banner=1';
+    m.style.display = si ? 'block' : 'none';
+  }
   function hayAnuncio() {
     return [].some.call(document.querySelectorAll('iframe, img, ins, a'), function (n) {
       return !n.closest('#propio') && (n.tagName === 'IFRAME' || n.offsetWidth > 50);
